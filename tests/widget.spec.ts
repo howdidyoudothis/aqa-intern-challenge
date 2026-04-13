@@ -25,7 +25,9 @@ test.describe('Uchi.ru widget ', () => {
 
     const articles = await widgetPage.getPopularArticles();
 
-    await articles[0].click();
+    await expect(articles.first()).toBeVisible();
+
+    await articles.first().click();
 
     await widgetPage.clickWriteToUs();
 
